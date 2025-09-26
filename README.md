@@ -238,17 +238,17 @@ npm run dev
 ```
 POST /api/auth/register    # Registrasi user baru
 POST /api/auth/login       # Login user
-POST /api/auth/verify     # Cek apakah token masih berlaku
+POST /api/auth/verify      # Cek apakah token masih berlaku
 ```
 
 ### Todo Endpoints
 ```
-GET    /api/todos          # Ambil semua todos
-POST   /api/todos          # Buat todo baru
-GET    /api/todos/:id      # Ambil todo berdasarkan ID
-PUT    /api/todos/:id      # Update todo
-DELETE /api/todos/:id      # Hapus todo
-POST /api/todos/:id/chang-status      # Update status todo
+GET    /api/todos                       # Ambil semua todos
+POST   /api/todos                       # Buat todo baru
+GET    /api/todos/:id                   # Ambil todo berdasarkan ID
+PUT    /api/todos/:id                   # Update todo
+DELETE /api/todos/:id                   # Hapus todo
+POST   /api/todos/:id/chang-status      # Update status todo
 ```
 
 
@@ -259,14 +259,14 @@ POST /api/todos/:id/chang-status      # Update status todo
 ```bash
 cd todoappbe
 
+# Jalankan migrations
+npx sequelize-cli db:migrate
+
 # Development mode dengan auto-reload
 npm run dev
 
 # Production mode
 npm start
-
-# Jalankan migrations
-npx sequelize-cli db:migrate
 ```
 
 ### Frontend Commands
