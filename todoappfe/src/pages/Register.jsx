@@ -14,20 +14,25 @@ export default function Register() {
     async function handleRegister(event) {
         event.preventDefault();
 
-        const response = await apiClient.post('/auth/register', {username, password, name, email})
+        try {
+            const response = await apiClient.post('/auth/register', {username, password, name, email})
 
-        if(response.status === 201){
-            toast.success('Register successful');
-            setPassword('');
-            setName('');
-            setEmail('');
-            setUsername('');
-            setTimeout(() => {
-                navigate('/login');
-            }, 1000); 
-        } else {
-            // toast.error('Login failed: ' + result.message);
-            toast.error('Register failed: '+ result.error);
+            if(response.status === 201){
+                toast.success('Register successful');
+                setPassword('');
+                setName('');
+                setEmail('');
+                setUsername('');
+                setTimeout(() => {
+                    navigate('/login');
+                }, 1000); 
+            } else {
+                // toast.error('Login failed: ' + result.message);
+                toast.error('Register failed: '+ response.error);
+                setPassword('');
+            }
+        } catch (error) {
+            toast.error('Register failed');
             setPassword('');
         }
     }
